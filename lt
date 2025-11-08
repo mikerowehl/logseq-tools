@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+# Default LOGSEQ_DIR value, and make sure the variable ends in a slash
+: ${LOGSEQ_DIR:=~/logseq/}
+[[ "${LOGSEQ_DIR}" != */ ]] && LOGSEQ_DIR="${LOGSEQ_DIR}/"
+
+_add() {
+    DATE=$(date +%Y_%m_%d)
+    JFILE="${LOGSEQ_DIR}journals/${DATE}.md"
+    vi $JFILE
+}
+
+subcommand="$1"
+shift
+_${subcommand} "$@"
+if [ $? = 127 ]; then
+    echo "Unknown subcommand"
+    exit 1
+fi

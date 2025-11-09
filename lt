@@ -7,7 +7,7 @@
 _add() {
     DATE=$(date +%Y_%m_%d)
     JFILE="${LOGSEQ_DIR}journals/${DATE}.md"
-    vi $JFILE
+    cd $LOGSEQ_DIR && vi $JFILE
 }
 
 subcommand="$1"
